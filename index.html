@@ -31,6 +31,10 @@
     min-height: 100vh;
     display: flex;
     flex-direction: column;
+    background-image:
+      linear-gradient(to right, #2c2a2680 1px, transparent 1px),
+      linear-gradient(to bottom, #2c2a2680 1px, transparent 1px);
+    background-size: 36px 36px;
   }
 
   header {
@@ -127,6 +131,31 @@
     line-height: 1.5;
     color: var(--muted2);
   }
+  .download-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 14px;
+    padding: 13px 24px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    color: #171614 !important;
+    background: linear-gradient(135deg, #f7bd7a, #e8833a);
+    box-shadow: 0 2px 10px rgba(242, 166, 90, 0.28);
+    transition: transform 150ms ease, box-shadow 150ms ease, filter 150ms ease;
+  }
+  .download-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(242, 166, 90, 0.4);
+    filter: brightness(1.07);
+    color: #171614 !important;
+  }
+  .download-btn:active {
+    transform: translateY(0) scale(0.96);
+    box-shadow: 0 2px 8px rgba(242, 166, 90, 0.3);
+  }
 
   footer {
     margin-top: auto;
@@ -158,18 +187,30 @@
   <section class="mods-section">
     <h2>Mods</h2>
     <div class="mod-grid">
-      <a href="#" class="mod-card">
+      <div class="mod-card">
         <div class="mod-name">deSwitcher 3.0</div>
         <div class="mod-desc">Brings mods back to People Playground.</div>
-      </a>
-      <a href="https://www.mediafire.com/file/qfb7faep6x06swz/PhysicalBlood_2.0.zip/file" target="_blank" rel="noopener noreferrer" class="mod-card">
+        <a href="#" class="download-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"></path><path d="M7 10l5 5 5-5"></path><path d="M5 21h14"></path></svg>
+          Download
+        </a>
+      </div>
+      <div class="mod-card">
         <div class="mod-name">Physics Blood</div>
         <div class="mod-desc">Blood that reacts to force and gravity, splattering and pooling realistically on impact.</div>
-      </a>
-      <a href="https://www.mediafire.com/file/0ulq7nb4p5iyh1s/RealisticGore_obf%2528cracked%2529.zip/file" class="mod-card">
+        <a href="https://www.mediafire.com/file/qfb7faep6x06swz/PhysicalBlood_2.0.zip/file" target="_blank" rel="noopener noreferrer" class="download-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"></path><path d="M7 10l5 5 5-5"></path><path d="M5 21h14"></path></svg>
+          Download
+        </a>
+      </div>
+      <div class="mod-card">
         <div class="mod-name">Realistic Gore</div>
         <div class="mod-desc">Wounds, tearing and damage rendered with a more graphic, true-to-life look.</div>
-      </a>
+        <a href="https://www.mediafire.com/file/0ulq7nb4p5iyh1s/RealisticGore_obf%2528cracked%2529.zip/file" class="download-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"></path><path d="M7 10l5 5 5-5"></path><path d="M5 21h14"></path></svg>
+          Download
+        </a>
+      </div>
     </div>
   </section>
 
