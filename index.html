@@ -223,14 +223,14 @@
   .status-live { color: #4ade80; border-color: #4ade8055; background: #4ade8014; }
   .status-soon { color: var(--accent); border-color: #f2a65a55; background: #f2a65a14; }
 
-  .mod-body { padding: 20px; display: flex; flex-direction: column; flex: 1; }
+  .mod-body { padding: 20px; display: flex; flex-direction: column; flex: 1; overflow: hidden; }
   .mod-top { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
   .mod-name { font-weight: 800; font-size: 18px; letter-spacing: -0.01em; }
   .mod-ver { font-size: 12px; font-weight: 600; color: var(--muted2); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
   .mod-desc { font-size: 14px; line-height: 1.55; color: var(--muted); margin: 0 0 16px; }
   .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 20px; }
   .tag { font-size: 12px; color: var(--muted2); padding: 4px 9px; border-radius: 6px; background: #ffffff08; border: 1px solid var(--border); }
-  .mod-body .btn { margin-top: auto; width: 100%; }
+  .mod-body .btn { margin-top: auto; align-self: flex-start; width: fit-content; }
 
   /* ---------- ideas ---------- */
   .ideas-box {
@@ -311,7 +311,7 @@
     <section class="hero">
       <div class="wrap">
         <div class="badge reveal"><span class="dot"></span> New mods added regularly</div>
-        <h1 class="reveal">People Playground mods, cracked by<span>visceral.</span></h1>
+        <h1 class="reveal">People Playground mods, cracked by <span>visceral.</span></h1>
         <p class="reveal">Free cracked mods for People Playground.</p>
         <div class="hero-actions reveal">
           <a href="#mods" class="btn btn-primary">
