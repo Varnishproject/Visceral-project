@@ -777,6 +777,21 @@ section {
   min-height: 39px;
 }
 
+.download-count {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: -5px 0 14px;
+  color: var(--muted2);
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.download-count span {
+  color: var(--accent-light);
+  font-variant-numeric: tabular-nums;
+}
+
 .mod-body .btn {
   margin-top: auto;
   align-self: stretch;
@@ -1140,7 +1155,11 @@ footer {
             Blood that reacts to force and gravity, splattering and pooling realistically on impact.
           </p>
 
-          <a href="https://www.mediafire.com/file/qfb7faep6x06swz/PhysicalBlood_2.0.zip/file"
+          <div class="download-count" data-release-tag="physics-blood-v2.0" data-asset="PhysicalBlood.2.0.zip">
+            Downloads: <span>Loading...</span>
+          </div>
+
+          <a href="https://github.com/Varnishproject/Visceral-project/releases/download/physics-blood-v2.0/PhysicalBlood.2.0.zip"
              target="_blank"
              rel="noopener noreferrer"
              class="btn btn-primary">
@@ -1181,7 +1200,11 @@ footer {
             A visual modification for People Playground.
           </p>
 
-          <a href="https://www.mediafire.com/file/0ulq7nb4p5iyh1s/RealisticGore_obf%2528cracked%2529.zip/file"
+          <div class="download-count" data-release-tag="realistic-gore" data-asset="RealisticGore_obf.cracked.zip">
+            Downloads: <span>Loading...</span>
+          </div>
+
+          <a href="https://github.com/Varnishproject/Visceral-project/releases/download/realistic-gore/RealisticGore_obf.cracked.zip"
              target="_blank"
              rel="noopener noreferrer"
              class="btn btn-primary">
@@ -1288,6 +1311,54 @@ mainNav.querySelectorAll('a').forEach(link => {
 
 document.getElementById('year').textContent =
   new Date().getFullYear();
+
+// GitHub release download counts
+
+async function updateDownloadCounts() {
+  const counters = document.querySelectorAll('.download-count');
+
+  try {
+    const response = await fetch(
+      'https://api.github.com/repos/Varnishproject/Visceral-project/releases',
+      {
+        headers: {
+          'Accept': 'application/vnd.github+json'
+        }
+      }
+    );
+
+    if (!response.ok) {
+      throw new Error('GitHub API request failed');
+    }
+
+    const releases = await response.json();
+
+    counters.forEach(counter => {
+      const releaseTag = counter.dataset.releaseTag;
+      const assetName = counter.dataset.asset;
+      const release = releases.find(item => item.tag_name === releaseTag);
+      const asset = release?.assets?.find(item => item.name === assetName);
+      const countElement = counter.querySelector('span');
+
+      if (asset && countElement) {
+        countElement.textContent = Number(asset.download_count).toLocaleString();
+      } else if (countElement) {
+        countElement.textContent = 'Unavailable';
+      }
+    });
+  } catch (error) {
+    counters.forEach(counter => {
+      const countElement = counter.querySelector('span');
+      if (countElement) {
+        countElement.textContent = 'Unavailable';
+      }
+    });
+
+    console.error('Could not load GitHub download counts:', error);
+  }
+}
+
+updateDownloadCounts();
 
 // Scroll reveal animations
 
