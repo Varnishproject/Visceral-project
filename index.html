@@ -157,20 +157,20 @@ button {
 
 @keyframes skullIdle {
   0%, 100% {
-    transform: translateY(0);
+    transform: translateY(0) rotate(15deg) scaleX(-1);
     opacity: .88;
   }
   50% {
-    transform: translateY(-7px);
+    transform: translateY(-7px) rotate(15deg) scaleX(-1);
     opacity: 1;
   }
 }
 
 .skull-overlay {
   position: fixed;
-  left: 20px;
-  bottom: 18px;
-  width: 64px;
+  right: 20px;
+  bottom: 35px;
+  width: 240px;
   height: auto;
   z-index: 30;
   pointer-events: none;
@@ -826,9 +826,9 @@ section {
   }
 
   .skull-overlay {
-    width: 52px;
-    left: 12px;
-    bottom: 12px;
+    width: 156px;
+    right: 12px;
+    bottom: 24px;
   }
 }
 
@@ -1121,14 +1121,12 @@ footer {
       <article class="mod-card reveal">
 
         <div class="mod-thumb thumb-b">
-          <span class="status status-live">AVAILABLE</span>
           <img src="images/physics-blood.png" alt="Physics Blood mod preview">
         </div>
 
         <div class="mod-body">
 
           <div class="tags">
-            <span class="tag tag-featured">Available</span>
             <span class="tag">Effects</span>
             <span class="tag">Physics</span>
           </div>
@@ -1164,14 +1162,12 @@ footer {
       <article class="mod-card reveal">
 
         <div class="mod-thumb thumb-c">
-          <span class="status status-live">AVAILABLE</span>
           <img src="images/realistic-gore.png" alt="Realistic Gore mod preview">
         </div>
 
         <div class="mod-body">
 
           <div class="tags">
-            <span class="tag tag-featured">Available</span>
             <span class="tag">Effects</span>
             <span class="tag">Visuals</span>
           </div>
