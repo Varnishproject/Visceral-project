@@ -1,0 +1,658 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090710">
+<title>Visceral Admin</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+:root {
+  color-scheme: dark;
+  --bg: #090710;
+  --card: #151020;
+  --border: #292039;
+  --text: #f5f0ff;
+  --muted: #b7accb;
+  --accent: #a970ff;
+  --success: #8ce0b0;
+  --danger: #ff8585;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 30px 18px;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Inter, Arial, sans-serif;
+}
+
+.container {
+  max-width: 850px;
+  margin: auto;
+}
+
+h1, h2 {
+  letter-spacing: -.03em;
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  text-align: center;
+  color: var(--muted);
+  margin-bottom: 35px;
+}
+
+.panel {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 24px;
+  margin-bottom: 22px;
+}
+
+input, textarea {
+  width: 100%;
+  padding: 12px;
+  margin: 7px 0 17px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: #0d0a16;
+  color: white;
+  font: inherit;
+}
+
+textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+label {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+button, .back-link {
+  display: inline-block;
+  padding: 11px 16px;
+  border: 0;
+  border-radius: 8px;
+  background: #7550c7;
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  font: inherit;
+}
+
+button:hover, .back-link:hover {
+  background: #9069e5;
+}
+
+button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+.secondary {
+  background: #302342;
+}
+
+.danger {
+  background: #702d3b;
+}
+
+.danger:hover {
+  background: #a33c50;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.message {
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.message.error { color: var(--danger); }
+.message.success { color: var(--success); }
+
+.checkbox-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 5px 0 20px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.checkbox-row input {
+  width: auto;
+  margin: 0;
+}
+
+.mod-item {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 15px;
+  margin-top: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+
+.mod-item p {
+  color: var(--muted);
+  font-size: 12px;
+  margin: 6px 0 0;
+}
+
+.mod-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.mod-actions button {
+  font-size: 12px;
+  padding: 8px 10px;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 550px) {
+  .mod-item {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+  <h1>VISCERAL ADMIN</h1>
+  <p class="subtitle">Visceral Project Management</p>
+
+  <!-- LOGIN -->
+  <section class="panel" id="loginPanel">
+    <h2>Administrator Login</h2>
+
+    <form id="loginForm">
+      <label for="email">Email</label>
+      <input id="email" type="email" required autocomplete="username">
+
+      <label for="password">Password</label>
+      <input id="password" type="password" required
+             autocomplete="current-password">
+
+      <button type="submit" id="loginButton">Sign in</button>
+    </form>
+
+    <p class="message" id="loginMessage" aria-live="polite"></p>
+  </section>
+
+  <!-- DASHBOARD -->
+  <section id="dashboard" class="hidden">
+
+    <div class="panel topbar">
+      <div>
+        <h2>Dashboard</h2>
+        <p class="message">Manage your published mods.</p>
+      </div>
+
+      <button class="secondary" id="logoutButton">
+        Log out
+      </button>
+    </div>
+
+    <!-- ADD / EDIT MOD -->
+    <div class="panel">
+      <h2 id="formTitle">Add a mod</h2>
+
+      <form id="modForm">
+        <input type="hidden" id="modId">
+        <input type="hidden" id="existingImage">
+
+        <label for="title">Mod name</label>
+        <input id="title" required placeholder="Real Weather">
+
+        <label for="version">Version</label>
+        <input id="version" placeholder="v0.5">
+
+        <label for="tags">Tags (separate with commas)</label>
+        <input id="tags" placeholder="Weather, Environment">
+
+        <label for="description">Description</label>
+        <textarea id="description"
+          placeholder="Describe the mod..."></textarea>
+
+        <label for="thumbnail">Thumbnail image</label>
+        <input id="thumbnail" type="file"
+          accept="image/png,image/jpeg,image/webp">
+
+        <label for="downloadUrl">GitHub download URL</label>
+        <input id="downloadUrl" type="url"
+          placeholder="https://github.com/...">
+
+        <label for="releaseTag">GitHub release tag</label>
+        <input id="releaseTag"
+          placeholder="real-weather-0-5-v0.5">
+
+        <label for="assetName">GitHub ZIP asset name</label>
+        <input id="assetName" placeholder="RealWeather.zip">
+
+        <label class="checkbox-row">
+          <input type="checkbox" id="published" checked>
+          Publish this mod immediately
+        </label>
+
+        <button type="submit" id="saveButton">
+          Save mod
+        </button>
+
+        <button type="button" class="secondary hidden"
+          id="cancelEditButton">
+          Cancel editing
+        </button>
+
+        <p class="message" id="formMessage"
+           aria-live="polite"></p>
+      </form>
+    </div>
+
+    <!-- MOD LIST -->
+    <div class="panel">
+      <h2>Manage mods</h2>
+      <div id="modList">Loading mods...</div>
+    </div>
+
+  </section>
+
+  <p style="text-align:center;margin-top:30px">
+    <a class="back-link" href="index.html">Back to website</a>
+  </p>
+
+</div>
+
+<script>
+// ==========================================
+// SUPABASE CONFIGURATION
+// ==========================================
+
+const SUPABASE_URL = "https://isdwfyhjanipxpfqsswd.supabase.co";
+const SUPABASE_KEY = "sb_publishable_4_MsyIxP95LUrsqvTpx8rQ_J0lOz1EH";
+const ADMIN_UID = "49d14b59-143e-47c6-9a79-95e0e221bba8";
+
+const client = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+const $ = id => document.getElementById(id);
+
+function showMessage(id, message, type = "") {
+  const element = $(id);
+  element.textContent = message;
+  element.className = "message " + type;
+}
+
+// ==========================================
+// LOGIN
+// ==========================================
+
+async function enterDashboard(user) {
+  if (!user || user.id !== ADMIN_UID) {
+    await client.auth.signOut();
+    showMessage(
+      "loginMessage",
+      "This account is not authorized.",
+      "error"
+    );
+    return;
+  }
+
+  $("loginPanel").classList.add("hidden");
+  $("dashboard").classList.remove("hidden");
+
+  await loadMods();
+}
+
+$("loginForm").addEventListener("submit", async event => {
+  event.preventDefault();
+
+  $("loginButton").disabled = true;
+  showMessage("loginMessage", "Signing in...");
+
+  const { data, error } = await client.auth.signInWithPassword({
+    email: $("email").value.trim(),
+    password: $("password").value
+  });
+
+  $("loginButton").disabled = false;
+
+  if (error) {
+    showMessage("loginMessage", error.message, "error");
+    return;
+  }
+
+  await enterDashboard(data.user);
+});
+
+$("logoutButton").addEventListener("click", async () => {
+  await client.auth.signOut();
+  location.reload();
+});
+
+// ==========================================
+// LOAD MODS
+// ==========================================
+
+async function loadMods() {
+  $("modList").textContent = "Loading...";
+
+  const { data, error } = await client
+    .from("mods")
+    .select("*")
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    $("modList").textContent = error.message;
+    return;
+  }
+
+  $("modList").replaceChildren();
+
+  if (!data.length) {
+    $("modList").textContent = "No mods have been added yet.";
+    return;
+  }
+
+  data.forEach(mod => {
+    const item = document.createElement("div");
+    item.className = "mod-item";
+
+    const info = document.createElement("div");
+
+    const name = document.createElement("strong");
+    name.textContent = mod.title + " " + mod.version;
+
+    const details = document.createElement("p");
+    details.textContent =
+      (mod.published ? "Published" : "Unpublished") +
+      " · " + (mod.tags || []).join(", ");
+
+    info.append(name, details);
+
+    const actions = document.createElement("div");
+    actions.className = "mod-actions";
+
+    const edit = document.createElement("button");
+    edit.textContent = "Edit";
+    edit.className = "secondary";
+    edit.addEventListener("click", () => editMod(mod));
+
+    const visibility = document.createElement("button");
+    visibility.textContent =
+      mod.published ? "Unpublish" : "Publish";
+    visibility.className = "secondary";
+    visibility.addEventListener("click", () =>
+      togglePublished(mod)
+    );
+
+    const remove = document.createElement("button");
+    remove.textContent = "Delete";
+    remove.className = "danger";
+    remove.addEventListener("click", () =>
+      deleteMod(mod)
+    );
+
+    actions.append(edit, visibility, remove);
+    item.append(info, actions);
+    $("modList").append(item);
+  });
+}
+
+// ==========================================
+// SAVE / UPLOAD MOD
+// ==========================================
+
+$("modForm").addEventListener("submit", async event => {
+  event.preventDefault();
+
+  $("saveButton").disabled = true;
+  showMessage("formMessage", "Saving mod...");
+
+  try {
+    const id = $("modId").value;
+    let imageUrl = $("existingImage").value;
+    const file = $("thumbnail").files[0];
+
+    if (file) {
+      if (!file.type.startsWith("image/")) {
+        throw new Error("Please select an image file.");
+      }
+
+      const extension =
+        file.name.split(".").pop().toLowerCase();
+
+      const safeExtension =
+        /^[a-z0-9]+$/.test(extension) ? extension : "png";
+
+      const path =
+        crypto.randomUUID() + "." + safeExtension;
+
+      const { error: uploadError } = await client.storage
+        .from("mod-thumbnails")
+        .upload(path, file, {
+          upsert: false,
+          contentType: file.type || "application/octet-stream"
+        });
+
+      if (uploadError) throw uploadError;
+
+      const { data: imageData } = client.storage
+        .from("mod-thumbnails")
+        .getPublicUrl(path);
+
+      imageUrl = imageData.publicUrl;
+    }
+
+    const mod = {
+      title: $("title").value.trim(),
+      version: $("version").value.trim(),
+      tags: $("tags").value
+        .split(",")
+        .map(tag => tag.trim())
+        .filter(Boolean),
+      description: $("description").value.trim(),
+      image_url: imageUrl,
+      download_url: $("downloadUrl").value.trim(),
+      release_tag: $("releaseTag").value.trim(),
+      asset_name: $("assetName").value.trim(),
+      published: $("published").checked
+    };
+
+    if (!mod.title) {
+      throw new Error("Enter a mod name.");
+    }
+
+    let result;
+
+    if (id) {
+      result = await client
+        .from("mods")
+        .update(mod)
+        .eq("id", id);
+    } else {
+      result = await client
+        .from("mods")
+        .insert(mod);
+    }
+
+    if (result.error) throw result.error;
+
+    showMessage(
+      "formMessage",
+      id ? "Mod updated successfully." :
+          "Mod added successfully.",
+      "success"
+    );
+
+    resetForm();
+    await loadMods();
+
+  } catch (error) {
+    showMessage("formMessage", error.message, "error");
+  }
+
+  $("saveButton").disabled = false;
+});
+
+// ==========================================
+// EDIT MOD
+// ==========================================
+
+function editMod(mod) {
+  $("modId").value = mod.id;
+  $("existingImage").value = mod.image_url || "";
+
+  $("title").value = mod.title;
+  $("version").value = mod.version;
+  $("tags").value = (mod.tags || []).join(", ");
+  $("description").value = mod.description || "";
+  $("downloadUrl").value = mod.download_url || "";
+  $("releaseTag").value = mod.release_tag || "";
+  $("assetName").value = mod.asset_name || "";
+  $("published").checked = mod.published;
+
+  $("thumbnail").value = "";
+
+  $("formTitle").textContent = "Edit mod";
+  $("saveButton").textContent = "Update mod";
+  $("cancelEditButton").classList.remove("hidden");
+
+  $("modForm").scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
+}
+
+// ==========================================
+// RESET FORM
+// ==========================================
+
+function resetForm() {
+  $("modForm").reset();
+  $("modId").value = "";
+  $("existingImage").value = "";
+  $("published").checked = true;
+
+  $("formTitle").textContent = "Add a mod";
+  $("saveButton").textContent = "Save mod";
+  $("cancelEditButton").classList.add("hidden");
+}
+
+$("cancelEditButton").addEventListener("click", resetForm);
+
+// ==========================================
+// PUBLISH / UNPUBLISH
+// ==========================================
+
+async function togglePublished(mod) {
+  const { error } = await client
+    .from("mods")
+    .update({ published: !mod.published })
+    .eq("id", mod.id);
+
+  if (error) {
+    alert(error.message);
+    return;
+  }
+
+  await loadMods();
+}
+
+// ==========================================
+// DELETE MOD
+// ==========================================
+
+async function deleteMod(mod) {
+  const confirmed = confirm(
+    'Delete "' + mod.title +
+    '"? This cannot be undone from the dashboard.'
+  );
+
+  if (!confirmed) return;
+
+  const { error } = await client
+    .from("mods")
+    .delete()
+    .eq("id", mod.id);
+
+  if (error) {
+    alert(error.message);
+    return;
+  }
+
+  await loadMods();
+}
+
+// ==========================================
+// CHECK EXISTING SESSION
+// ==========================================
+
+async function initialize() {
+  if (
+    SUPABASE_URL.includes("YOUR_") ||
+    SUPABASE_KEY.includes("YOUR_") ||
+    ADMIN_UID.includes("YOUR_")
+  ) {
+    showMessage(
+      "loginMessage",
+      "Set your Supabase URL, public key and admin UID first.",
+      "error"
+    );
+    return;
+  }
+
+  const { data, error } = await client.auth.getSession();
+
+  if (error) {
+    showMessage("loginMessage", error.message, "error");
+    return;
+  }
+
+  if (data.session) {
+    await enterDashboard(data.session.user);
+  }
+}
+
+initialize();
+</script>
+
+</body>
+</html>
