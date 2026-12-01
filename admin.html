@@ -37,9 +37,7 @@ body {
   margin: auto;
 }
 
-h1, h2 {
-  letter-spacing: -.03em;
-}
+h1, h2 { letter-spacing: -.03em; }
 
 h1 {
   text-align: center;
@@ -96,30 +94,19 @@ button, .back-link {
   font: inherit;
 }
 
-button:hover, .back-link:hover {
-  background: #9069e5;
-}
+button:hover, .back-link:hover { background: #9069e5; }
 
 button:disabled {
   opacity: .5;
   cursor: not-allowed;
 }
 
-.secondary {
-  background: #302342;
-}
+.secondary { background: #302342; }
 
-.danger {
-  background: #702d3b;
-}
+.danger { background: #702d3b; }
+.danger:hover { background: #a33c50; }
 
-.danger:hover {
-  background: #a33c50;
-}
-
-.hidden {
-  display: none !important;
-}
+.hidden { display: none !important; }
 
 .message {
   margin-top: 14px;
@@ -155,12 +142,39 @@ button:disabled {
   justify-content: space-between;
   align-items: center;
   gap: 15px;
+  cursor: grab;
+  transition: border-color .2s, opacity .2s, background .2s;
+}
+
+.mod-item:active { cursor: grabbing; }
+
+.mod-item.dragging {
+  opacity: .4;
+  border: 1px dashed var(--accent);
+}
+
+.mod-item.drag-over {
+  border-color: var(--accent);
+  background: #241936;
 }
 
 .mod-item p {
   color: var(--muted);
   font-size: 12px;
   margin: 6px 0 0;
+}
+
+.mod-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.drag-handle {
+  color: var(--accent);
+  font-size: 21px;
+  user-select: none;
 }
 
 .mod-actions {
@@ -182,10 +196,49 @@ button:disabled {
   flex-wrap: wrap;
 }
 
+.order-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.order-note {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+  margin: 8px 0 0;
+}
+
+.order-buttons {
+  display: flex;
+  gap: 5px;
+}
+
+.order-buttons button {
+  min-width: 35px;
+  padding: 7px 9px;
+  font-size: 13px;
+}
+
 @media (max-width: 550px) {
   .mod-item {
     align-items: flex-start;
     flex-direction: column;
+  }
+
+  .mod-item .mod-info {
+    width: 100%;
+  }
+
+  .mod-actions {
+    width: 100%;
+  }
+
+  .mod-actions button {
+    flex: 1;
   }
 }
 </style>
@@ -206,8 +259,7 @@ button:disabled {
       <input id="email" type="email" required autocomplete="username">
 
       <label for="password">Password</label>
-      <input id="password" type="password" required
-             autocomplete="current-password">
+      <input id="password" type="password" required autocomplete="current-password">
 
       <button type="submit" id="loginButton">Sign in</button>
     </form>
@@ -224,9 +276,7 @@ button:disabled {
         <p class="message">Manage your published mods.</p>
       </div>
 
-      <button class="secondary" id="logoutButton">
-        Log out
-      </button>
+      <button class="secondary" id="logoutButton">Log out</button>
     </div>
 
     <!-- ADD / EDIT MOD -->
@@ -247,20 +297,16 @@ button:disabled {
         <input id="tags" placeholder="Weather, Environment">
 
         <label for="description">Description</label>
-        <textarea id="description"
-          placeholder="Describe the mod..."></textarea>
+        <textarea id="description" placeholder="Describe the mod..."></textarea>
 
         <label for="thumbnail">Thumbnail image</label>
-        <input id="thumbnail" type="file"
-          accept="image/png,image/jpeg,image/webp">
+        <input id="thumbnail" type="file" accept="image/png,image/jpeg,image/webp">
 
         <label for="downloadUrl">GitHub download URL</label>
-        <input id="downloadUrl" type="url"
-          placeholder="https://github.com/...">
+        <input id="downloadUrl" type="url" placeholder="https://github.com/...">
 
         <label for="releaseTag">GitHub release tag</label>
-        <input id="releaseTag"
-          placeholder="real-weather-0-5-v0.5">
+        <input id="releaseTag" placeholder="real-weather-0-5-v0.5">
 
         <label for="assetName">GitHub ZIP asset name</label>
         <input id="assetName" placeholder="RealWeather.zip">
@@ -270,23 +316,32 @@ button:disabled {
           Publish this mod immediately
         </label>
 
-        <button type="submit" id="saveButton">
-          Save mod
-        </button>
+        <button type="submit" id="saveButton">Save mod</button>
 
-        <button type="button" class="secondary hidden"
-          id="cancelEditButton">
+        <button type="button" class="secondary hidden" id="cancelEditButton">
           Cancel editing
         </button>
 
-        <p class="message" id="formMessage"
-           aria-live="polite"></p>
+        <p class="message" id="formMessage" aria-live="polite"></p>
       </form>
     </div>
 
-    <!-- MOD LIST -->
+    <!-- MOD LIST AND ORDERING -->
     <div class="panel">
-      <h2>Manage mods</h2>
+      <div class="order-controls">
+        <div>
+          <h2>Manage mods</h2>
+          <p class="order-note">
+            Drag mods to rearrange them. You can also use the up and down buttons.
+            Click Save Order when finished.
+          </p>
+        </div>
+
+        <button id="saveOrderButton">Save Order</button>
+      </div>
+
+      <p class="message" id="orderMessage" aria-live="polite"></p>
+
       <div id="modList">Loading mods...</div>
     </div>
 
@@ -327,11 +382,13 @@ function showMessage(id, message, type = "") {
 async function enterDashboard(user) {
   if (!user || user.id !== ADMIN_UID) {
     await client.auth.signOut();
+
     showMessage(
       "loginMessage",
       "This account is not authorized.",
       "error"
     );
+
     return;
   }
 
@@ -371,12 +428,15 @@ $("logoutButton").addEventListener("click", async () => {
 // LOAD MODS
 // ==========================================
 
+let draggedItem = null;
+
 async function loadMods() {
   $("modList").textContent = "Loading...";
 
   const { data, error } = await client
     .from("mods")
     .select("*")
+    .order("sort_order", { ascending: true, nullsFirst: false })
     .order("created_at", { ascending: false });
 
   if (error) {
@@ -394,47 +454,181 @@ async function loadMods() {
   data.forEach(mod => {
     const item = document.createElement("div");
     item.className = "mod-item";
+    item.draggable = true;
+    item.dataset.id = mod.id;
 
     const info = document.createElement("div");
+    info.className = "mod-info";
+
+    const handle = document.createElement("span");
+    handle.className = "drag-handle";
+    handle.textContent = "☰";
+    handle.title = "Drag to move";
+
+    const textInfo = document.createElement("div");
 
     const name = document.createElement("strong");
-    name.textContent = mod.title + " " + mod.version;
+    name.textContent = mod.title + " " + (mod.version || "");
 
     const details = document.createElement("p");
     details.textContent =
       (mod.published ? "Published" : "Unpublished") +
       " · " + (mod.tags || []).join(", ");
 
-    info.append(name, details);
+    textInfo.append(name, details);
+    info.append(handle, textInfo);
 
     const actions = document.createElement("div");
     actions.className = "mod-actions";
 
+    // MOVE UP
+    const moveUp = document.createElement("button");
+    moveUp.textContent = "↑";
+    moveUp.className = "secondary";
+    moveUp.title = "Move up";
+    moveUp.setAttribute("aria-label", "Move " + mod.title + " up");
+
+    moveUp.addEventListener("click", () => {
+      const previous = item.previousElementSibling;
+
+      if (previous) {
+        item.parentNode.insertBefore(item, previous);
+        showMessage("orderMessage", "Order changed. Click Save Order to keep it.", "");
+      }
+    });
+
+    // MOVE DOWN
+    const moveDown = document.createElement("button");
+    moveDown.textContent = "↓";
+    moveDown.className = "secondary";
+    moveDown.title = "Move down";
+    moveDown.setAttribute("aria-label", "Move " + mod.title + " down");
+
+    moveDown.addEventListener("click", () => {
+      const next = item.nextElementSibling;
+
+      if (next) {
+        item.parentNode.insertBefore(next, item);
+        showMessage("orderMessage", "Order changed. Click Save Order to keep it.", "");
+      }
+    });
+
+    // EDIT
     const edit = document.createElement("button");
     edit.textContent = "Edit";
     edit.className = "secondary";
     edit.addEventListener("click", () => editMod(mod));
 
+    // PUBLISH / UNPUBLISH
     const visibility = document.createElement("button");
-    visibility.textContent =
-      mod.published ? "Unpublish" : "Publish";
+    visibility.textContent = mod.published ? "Unpublish" : "Publish";
     visibility.className = "secondary";
-    visibility.addEventListener("click", () =>
-      togglePublished(mod)
-    );
+    visibility.addEventListener("click", () => togglePublished(mod));
 
+    // DELETE
     const remove = document.createElement("button");
     remove.textContent = "Delete";
     remove.className = "danger";
-    remove.addEventListener("click", () =>
-      deleteMod(mod)
-    );
+    remove.addEventListener("click", () => deleteMod(mod));
 
-    actions.append(edit, visibility, remove);
+    actions.append(moveUp, moveDown, edit, visibility, remove);
     item.append(info, actions);
+
+    // DRAG START
+    item.addEventListener("dragstart", event => {
+      draggedItem = item;
+      item.classList.add("dragging");
+
+      event.dataTransfer.effectAllowed = "move";
+      event.dataTransfer.setData("text/plain", mod.id);
+    });
+
+    // DRAG END
+    item.addEventListener("dragend", () => {
+      item.classList.remove("dragging");
+
+      document.querySelectorAll(".mod-item").forEach(element => {
+        element.classList.remove("drag-over");
+      });
+
+      draggedItem = null;
+      showMessage("orderMessage", "Order changed. Click Save Order to keep it.", "");
+    });
+
+    // DRAG OVER
+    item.addEventListener("dragover", event => {
+      event.preventDefault();
+
+      if (!draggedItem || draggedItem === item) return;
+
+      const rect = item.getBoundingClientRect();
+      const midpoint = rect.top + rect.height / 2;
+
+      document.querySelectorAll(".mod-item").forEach(element => {
+        element.classList.remove("drag-over");
+      });
+
+      item.classList.add("drag-over");
+
+      if (event.clientY < midpoint) {
+        item.parentNode.insertBefore(draggedItem, item);
+      } else {
+        item.parentNode.insertBefore(draggedItem, item.nextSibling);
+      }
+    });
+
+    item.addEventListener("dragleave", () => {
+      item.classList.remove("drag-over");
+    });
+
+    item.addEventListener("drop", event => {
+      event.preventDefault();
+      item.classList.remove("drag-over");
+    });
+
     $("modList").append(item);
   });
 }
+
+// ==========================================
+// SAVE CUSTOM MOD ORDER
+// ==========================================
+
+$("saveOrderButton").addEventListener("click", async () => {
+  const button = $("saveOrderButton");
+  const items = [...$("modList").querySelectorAll(".mod-item")];
+
+  if (!items.length) return;
+
+  button.disabled = true;
+  showMessage("orderMessage", "Saving new order...");
+
+  try {
+    for (let i = 0; i < items.length; i++) {
+      const id = items[i].dataset.id;
+
+      const { error } = await client
+        .from("mods")
+        .update({ sort_order: i + 1 })
+        .eq("id", id);
+
+      if (error) throw error;
+    }
+
+    showMessage(
+      "orderMessage",
+      "Mod order saved successfully!",
+      "success"
+    );
+
+    await loadMods();
+
+  } catch (error) {
+    showMessage("orderMessage", error.message, "error");
+  }
+
+  button.disabled = false;
+});
 
 // ==========================================
 // SAVE / UPLOAD MOD
@@ -456,14 +650,12 @@ $("modForm").addEventListener("submit", async event => {
         throw new Error("Please select an image file.");
       }
 
-      const extension =
-        file.name.split(".").pop().toLowerCase();
+      const extension = file.name.split(".").pop().toLowerCase();
 
       const safeExtension =
         /^[a-z0-9]+$/.test(extension) ? extension : "png";
 
-      const path =
-        crypto.randomUUID() + "." + safeExtension;
+      const path = crypto.randomUUID() + "." + safeExtension;
 
       const { error: uploadError } = await client.storage
         .from("mod-thumbnails")
@@ -507,7 +699,18 @@ $("modForm").addEventListener("submit", async event => {
         .from("mods")
         .update(mod)
         .eq("id", id);
+
     } else {
+      const { data: lastMods, error: orderError } = await client
+        .from("mods")
+        .select("sort_order")
+        .order("sort_order", { ascending: false })
+        .limit(1);
+
+      if (orderError) throw orderError;
+
+      mod.sort_order = (lastMods?.[0]?.sort_order || 0) + 1;
+
       result = await client
         .from("mods")
         .insert(mod);
@@ -517,8 +720,7 @@ $("modForm").addEventListener("submit", async event => {
 
     showMessage(
       "formMessage",
-      id ? "Mod updated successfully." :
-          "Mod added successfully.",
+      id ? "Mod updated successfully." : "Mod added successfully.",
       "success"
     );
 
@@ -541,7 +743,7 @@ function editMod(mod) {
   $("existingImage").value = mod.image_url || "";
 
   $("title").value = mod.title;
-  $("version").value = mod.version;
+  $("version").value = mod.version || "";
   $("tags").value = (mod.tags || []).join(", ");
   $("description").value = mod.description || "";
   $("downloadUrl").value = mod.download_url || "";
@@ -626,19 +828,6 @@ async function deleteMod(mod) {
 // ==========================================
 
 async function initialize() {
-  if (
-    SUPABASE_URL.includes("YOUR_") ||
-    SUPABASE_KEY.includes("YOUR_") ||
-    ADMIN_UID.includes("YOUR_")
-  ) {
-    showMessage(
-      "loginMessage",
-      "Set your Supabase URL, public key and admin UID first.",
-      "error"
-    );
-    return;
-  }
-
   const { data, error } = await client.auth.getSession();
 
   if (error) {
