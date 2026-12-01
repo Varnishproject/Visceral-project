@@ -35,13 +35,9 @@
   --radius: 14px;
 }
 
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
-html {
-  scroll-behavior: smooth;
-}
+html { scroll-behavior: smooth; }
 
 body {
   margin: 0;
@@ -52,18 +48,9 @@ body {
   overflow-x: hidden;
 }
 
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-button {
-  font: inherit;
-}
-
-::selection {
-  background: #a970ff55;
-}
+a { color: inherit; text-decoration: none; }
+button { font: inherit; }
+::selection { background: #a970ff55; }
 
 :focus-visible {
   outline: 2px solid var(--accent);
@@ -102,12 +89,7 @@ button {
   height: 600px;
   z-index: -1;
   pointer-events: none;
-  background: radial-gradient(
-    ellipse,
-    #8538e72b 0%,
-    #6324a817 45%,
-    transparent 75%
-  );
+  background: radial-gradient(ellipse, #8538e72b 0%, #6324a817 45%, transparent 75%);
   animation: ambientGlow 8s ease-in-out infinite alternate;
 }
 
@@ -118,21 +100,11 @@ button {
   padding: 0 clamp(20px, 5vw, 40px);
 }
 
-.pixel {
-  font-family: 'Silkscreen', monospace;
-}
-
-/* ANIMATIONS */
+.pixel { font-family: 'Silkscreen', monospace; }
 
 @keyframes ambientGlow {
-  from {
-    opacity: .55;
-    transform: translateX(-50%) scale(.9);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(-50%) scale(1.12);
-  }
+  from { opacity: .55; transform: translateX(-50%) scale(.9); }
+  to { opacity: 1; transform: translateX(-50%) scale(1.12); }
 }
 
 @keyframes pulse {
@@ -146,17 +118,9 @@ button {
 }
 
 @keyframes fadeUp {
-  from {
-    opacity: 0;
-    transform: translateY(24px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
 }
-
-/* SKULL ANIMATION */
 
 @keyframes skullIdle {
   0%, 100% {
@@ -214,9 +178,7 @@ header {
   transition: color .2s ease;
 }
 
-.brand:hover {
-  color: var(--accent-light);
-}
+.brand:hover { color: var(--accent-light); }
 
 .brand-mark {
   width: 34px;
@@ -281,9 +243,7 @@ nav {
 }
 
 @media (max-width: 720px) {
-  .menu-btn {
-    display: inline-flex;
-  }
+  .menu-btn { display: inline-flex; }
 
   nav {
     display: none;
@@ -303,14 +263,8 @@ nav {
     animation: fadeUp .25s ease both;
   }
 
-  .nav-link,
-  .nav-cta {
-    padding: 13px;
-  }
-
-  .nav-cta {
-    justify-content: center;
-  }
+  .nav-link, .nav-cta { padding: 13px; }
+  .nav-cta { justify-content: center; }
 }
 
 /* HERO */
@@ -352,13 +306,7 @@ nav {
 }
 
 .hero h1 span {
-  background: linear-gradient(
-    110deg,
-    #d5baff,
-    #a970ff,
-    #7135c9,
-    #d5baff
-  );
+  background: linear-gradient(110deg, #d5baff, #a970ff, #7135c9, #d5baff);
   background-size: 250% auto;
   animation: shimmer 7s linear infinite;
   -webkit-background-clip: text;
@@ -393,11 +341,7 @@ nav {
   font-weight: 800;
   border: 1px solid transparent;
   cursor: pointer;
-  transition:
-    transform .2s ease,
-    box-shadow .2s ease,
-    background .2s ease,
-    border-color .2s ease;
+  transition: transform .2s ease, box-shadow .2s ease, background .2s ease, border-color .2s ease;
 }
 
 .btn-primary {
@@ -411,9 +355,7 @@ nav {
   box-shadow: 0 9px 30px #9b66ef66;
 }
 
-.btn-primary:active {
-  transform: scale(.97);
-}
+.btn-primary:active { transform: scale(.97); }
 
 .btn-ghost {
   color: var(--text);
@@ -470,8 +412,7 @@ nav {
   text-align: left;
   border: 1px solid #a970ff50;
   border-radius: 12px;
-  background:
-    linear-gradient(110deg, #a970ff16, #7135c910);
+  background: linear-gradient(110deg, #a970ff16, #7135c910);
   box-shadow: 0 8px 28px #0004, 0 0 22px #9b5cff12;
   transition: border-color .25s ease, box-shadow .25s ease;
 }
@@ -509,21 +450,14 @@ nav {
 }
 
 @media (max-width: 560px) {
-  .free-banner {
-    align-items: flex-start;
-    padding: 16px;
-  }
+  .free-banner { align-items: flex-start; padding: 16px; }
 }
 
 /* SECTIONS */
 
-section {
-  scroll-margin-top: 90px;
-}
+section { scroll-margin-top: 90px; }
 
-.section {
-  padding: clamp(50px, 7vw, 88px) 0;
-}
+.section { padding: clamp(50px, 7vw, 88px) 0; }
 
 .section-head {
   display: flex;
@@ -580,10 +514,7 @@ section {
   box-shadow: 0 10px 28px #0006;
   transform: scale(1);
   transform-origin: center center;
-  transition:
-    transform .2s cubic-bezier(.2,.8,.2,1),
-    border-color .2s ease,
-    box-shadow .2s ease;
+  transition: transform .2s cubic-bezier(.2,.8,.2,1), border-color .2s ease, box-shadow .2s ease;
   z-index: 1;
 }
 
@@ -599,16 +530,12 @@ section {
   z-index: 3;
 }
 
-.mod-card:hover::before {
-  left: 130%;
-}
+.mod-card:hover::before { left: 130%; }
 
 .mod-card:hover {
   transform: scale(1.025);
   border-color: #9864dc;
-  box-shadow:
-    0 18px 40px #000b,
-    0 0 26px #9b5cff30;
+  box-shadow: 0 18px 40px #000b, 0 0 26px #9b5cff30;
   z-index: 5;
 }
 
@@ -641,23 +568,17 @@ section {
 }
 
 .thumb-a {
-  background:
-    radial-gradient(circle at 30% 20%, #a970ff44, transparent 60%),
-    linear-gradient(135deg, #241536, #100d18);
+  background: radial-gradient(circle at 30% 20%, #a970ff44, transparent 60%), linear-gradient(135deg, #241536, #100d18);
   color: #c5a1ff;
 }
 
 .thumb-b {
-  background:
-    radial-gradient(circle at 70% 30%, #a970ff33, transparent 60%),
-    linear-gradient(135deg, #211431, #100d18);
+  background: radial-gradient(circle at 70% 30%, #a970ff33, transparent 60%), linear-gradient(135deg, #211431, #100d18);
   color: #c5a1ff;
 }
 
 .thumb-c {
-  background:
-    radial-gradient(circle at 40% 70%, #7135c944, transparent 60%),
-    linear-gradient(135deg, #241536, #100d18);
+  background: radial-gradient(circle at 40% 70%, #7135c944, transparent 60%), linear-gradient(135deg, #241536, #100d18);
   color: #b58aff;
 }
 
@@ -665,9 +586,7 @@ section {
   content: "";
   position: absolute;
   inset: 0;
-  background-image:
-    linear-gradient(to right, #ffffff08 1px, transparent 1px),
-    linear-gradient(to bottom, #ffffff08 1px, transparent 1px);
+  background-image: linear-gradient(to right, #ffffff08 1px, transparent 1px), linear-gradient(to bottom, #ffffff08 1px, transparent 1px);
   background-size: 20px 20px;
   pointer-events: none;
 }
@@ -802,47 +721,23 @@ section {
   border-radius: 7px;
 }
 
-/* ENSURE THE ENTIRE REVEALED CARD HOVERS */
-
 .mod-card.reveal.in {
-  transition:
-    opacity .65s ease,
-    transform .2s cubic-bezier(.2,.8,.2,1),
-    border-color .2s ease,
-    box-shadow .2s ease;
+  transition: opacity .65s ease, transform .2s cubic-bezier(.2,.8,.2,1), border-color .2s ease, box-shadow .2s ease;
 }
 
 .mod-card.reveal.in:hover {
   transform: translateY(0) scale(1.025);
   border-color: #9864dc;
-  box-shadow:
-    0 18px 40px #000b,
-    0 0 26px #9b5cff30;
+  box-shadow: 0 18px 40px #000b, 0 0 26px #9b5cff30;
   z-index: 5;
 }
 
 @media (max-width: 560px) {
-  .mod-grid {
-    grid-template-columns: minmax(0, 320px);
-  }
-
-  .mod-thumb {
-    height: 210px;
-  }
-
-  .mod-card:hover {
-    transform: scale(1.015);
-  }
-
-  .mod-card.reveal.in:hover {
-    transform: translateY(0) scale(1.015);
-  }
-
-  .skull-overlay {
-    width: 156px;
-    right: 12px;
-    bottom: 24px;
-  }
+  .mod-grid { grid-template-columns: minmax(0, 320px); }
+  .mod-thumb { height: 210px; }
+  .mod-card:hover { transform: scale(1.015); }
+  .mod-card.reveal.in:hover { transform: translateY(0) scale(1.015); }
+  .skull-overlay { width: 156px; right: 12px; bottom: 24px; }
 }
 
 /* IDEAS */
@@ -851,9 +746,7 @@ section {
   padding: clamp(28px, 4vw, 44px);
   border: 1px solid #38264e;
   border-radius: 18px;
-  background:
-    radial-gradient(ellipse at top right, #7135c922, transparent 65%),
-    linear-gradient(135deg, #1b1428, #100d18);
+  background: radial-gradient(ellipse at top right, #7135c922, transparent 65%), linear-gradient(135deg, #1b1428, #100d18);
   box-shadow: 0 10px 35px #0004;
 }
 
@@ -870,16 +763,12 @@ section {
   text-align: center;
   padding: clamp(40px, 6vw, 64px) 24px;
   border-radius: 18px;
-  background:
-    radial-gradient(ellipse at top, #7650d52c, transparent 70%),
-    #120e1d;
+  background: radial-gradient(ellipse at top, #7650d52c, transparent 70%), #120e1d;
   border: 1px solid #6550bd55;
   box-shadow: 0 10px 35px #0004;
 }
 
-.discord h2 {
-  margin-bottom: 12px;
-}
+.discord h2 { margin-bottom: 12px; }
 
 .discord p {
   color: var(--muted);
@@ -920,27 +809,17 @@ footer {
   color: #827592;
 }
 
-.footer-links {
-  display: flex;
-  gap: 18px;
-}
+.footer-links { display: flex; gap: 18px; }
 
-.footer-links a {
-  transition: color .2s ease;
-}
-
-.footer-links a:hover {
-  color: var(--accent-light);
-}
+.footer-links a { transition: color .2s ease; }
+.footer-links a:hover { color: var(--accent-light); }
 
 /* SCROLL REVEAL */
 
 .reveal {
   opacity: 0;
   transform: translateY(22px);
-  transition:
-    opacity .65s ease,
-    transform .65s cubic-bezier(.2,.7,.2,1);
+  transition: opacity .65s ease, transform .65s cubic-bezier(.2,.7,.2,1);
 }
 
 .reveal.in {
@@ -949,39 +828,26 @@ footer {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
+  *, *::before, *::after {
     animation-duration: .01ms !important;
     animation-iteration-count: 1 !important;
     scroll-behavior: auto !important;
     transition-duration: .01ms !important;
   }
 
-  .reveal {
-    opacity: 1;
-    transform: none;
-  }
+  .reveal { opacity: 1; transform: none; }
 }
 </style>
 </head>
 
 <body>
 
-<!-- PIXELATED SKULL -->
-
-<img
-  src="images/skull.png"
-  alt=""
-  aria-hidden="true"
-  class="skull-overlay"
->
+<img src="images/skull.png" alt="" aria-hidden="true" class="skull-overlay">
 
 <div class="page">
 
 <header>
   <div class="wrap header-inner">
-
     <a href="#top" class="brand" aria-label="Visceral Project home">
       <span class="brand-mark">V</span>
       VISCERAL
@@ -998,7 +864,6 @@ footer {
       <a href="#mods" class="nav-link">Mods</a>
       <a href="#ideas" class="nav-link">Mod ideas</a>
       <a href="admin.html" class="nav-link">Login</a>
-
       <a href="#discord" class="nav-cta">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
           <path d="M20.3 4.4A19.6 19.6 0 0 0 15.4 3l-.6 1.3a18 18 0 0 0-5.6 0L8.6 3a19.5 19.5 0 0 0-4.9 1.4C.6 9 0 13.6.3 18.1a19.8 19.8 0 0 0 6 3l1.3-2c-.7-.3-1.4-.6-2-1l.5-.4a14 14 0 0 0 11.8 0l.5.4c-.6.4-1.3.7-2 1l1.3 2a19.7 19.7 0 0 0 6-3c.4-5.2-.7-9.8-3.4-13.7ZM8.5 15.3c-1.2 0-2.1-1-2.1-2.3s.9-2.3 2.1-2.3 2.2 1 2.1 2.3c0 1.3-.9 2.3-2.1 2.3Zm7 0c-1.2 0-2.1-1-2.1-2.3s.9-2.3 2.1-2.3 2.2 1 2.1 2.3c0 1.3-.9 2.3-2.1 2.3Z"/>
@@ -1006,7 +871,6 @@ footer {
         Discord
       </a>
     </nav>
-
   </div>
 </header>
 
@@ -1014,7 +878,6 @@ footer {
 
 <section class="hero">
   <div class="wrap">
-
     <div class="badge reveal">
       <span class="dot"></span>
       New mods added occasionally
@@ -1025,9 +888,7 @@ footer {
       <span>visceral.</span>
     </h1>
 
-    <p class="reveal">
-      Free cracked mods for People Playground.
-    </p>
+    <p class="reveal">Free cracked mods for People Playground.</p>
 
     <div class="hero-actions reveal">
       <a href="#mods" class="btn btn-primary">
@@ -1036,10 +897,7 @@ footer {
           <path d="M12 5v14M5 12l7 7 7-7"/>
         </svg>
       </a>
-
-      <a href="#ideas" class="btn btn-ghost">
-        Suggest an idea
-      </a>
+      <a href="#ideas" class="btn btn-ghost">Suggest an idea</a>
     </div>
 
     <div class="stats reveal">
@@ -1047,22 +905,17 @@ footer {
         <div class="stat-num" id="modTotal">0</div>
         <div class="stat-label">Mods</div>
       </div>
-
       <div>
         <div class="stat-num">100%</div>
         <div class="stat-label">Free</div>
       </div>
-
       <div>
         <div class="stat-num">PPG</div>
         <div class="stat-label">People Playground</div>
       </div>
     </div>
-
   </div>
 </section>
-
-<!-- FREE ANNOUNCEMENT -->
 
 <section class="section" style="padding-top: 0; padding-bottom: 20px;">
   <div class="wrap">
@@ -1078,68 +931,44 @@ footer {
 
 <section id="mods" class="section">
   <div class="wrap">
-
     <div class="section-head reveal">
       <div>
         <div class="eyebrow">Catalog</div>
         <h2>Mods</h2>
       </div>
-
-      <p class="section-sub">
-        Download, drop into your mods folder, and play.
-      </p>
+      <p class="section-sub">Download, drop into your mods folder, and play.</p>
     </div>
 
-    <!-- MODS ARE LOADED AUTOMATICALLY FROM SUPABASE -->
     <div class="mod-grid" id="modGrid">
       <p style="color: var(--muted); text-align: center; grid-column: 1 / -1;">
         Loading mods...
       </p>
     </div>
-
   </div>
 </section>
 
 <section id="ideas" class="section">
   <div class="wrap">
-
     <div class="ideas-box reveal">
-
       <div class="eyebrow">Community</div>
       <h2>Got a suggestion?</h2>
-
-      <p>
-        Have an idea for a cracked mod? Share it in the Discord server.
-      </p>
-
-      <a href="#discord" class="btn btn-primary">
-        Share an idea
-      </a>
-
+      <p>Have an idea for a cracked mod? Share it in the Discord server.</p>
+      <a href="#discord" class="btn btn-primary">Share an idea</a>
     </div>
   </div>
 </section>
 
 <section id="discord" class="section">
   <div class="wrap">
-
     <div class="discord reveal">
-
       <h2>Join the Discord</h2>
-
-      <p>
-        Get release news first, report bugs, and share your suggestions with the Visceral community.
-      </p>
-
+      <p>Get release news first, report bugs, and share your suggestions with the Visceral community.</p>
       <a href="https://discord.gg/fUvRTVPDgA" target="_blank" rel="noopener noreferrer" class="btn btn-discord">
-
         <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
           <path d="M20.3 4.4A19.6 19.6 0 0 0 15.4 3l-.6 1.3a18 18 0 0 0-5.6 0L8.6 3a19.5 19.5 0 0 0-4.9 1.4C.6 9 0 13.6.3 18.1a19.8 19.8 0 0 0 6 3l1.3-2c-.7-.3-1.4-.6-2-1l.5-.4a14 14 0 0 0 11.8 0l.5.4c-.6.4-1.3.7-2 1l1.3 2a19.7 19.7 0 0 0 6-3c.4-5.2-.7-9.8-3.4-13.7ZM8.5 15.3c-1.2 0-2.1-1-2.1-2.3s.9-2.3 2.1-2.3 2.2 1 2.1 2.3c0 1.3-.9 2.3-2.1 2.3Zm7 0c-1.2 0-2.1-1-2.1-2.3s.9-2.3 2.1-2.3 2.2 1 2.1 2.3c0 1.3-.9 2.3-2.1 2.3Z"/>
         </svg>
-
         Join server
       </a>
-
     </div>
   </div>
 </section>
@@ -1148,26 +977,19 @@ footer {
 
 <footer>
   <div class="wrap footer-inner">
-
-    <div>
-      © <span id="year">2026</span> Visceral Project · Run by Varnish
-    </div>
-
+    <div>© <span id="year">2026</span> Visceral Project · Run by Varnish</div>
     <div class="footer-links">
       <a href="#mods">Mods</a>
       <a href="#ideas">Ideas</a>
       <a href="#discord">Discord</a>
     </div>
-
   </div>
 </footer>
 
 </div>
 
 <script>
-// ==========================================
 // MOBILE NAVIGATION
-// ==========================================
 
 const menuBtn = document.getElementById('menuBtn');
 const mainNav = document.getElementById('mainNav');
@@ -1184,16 +1006,11 @@ mainNav.querySelectorAll('a').forEach(link => {
   });
 });
 
-// ==========================================
 // CURRENT YEAR
-// ==========================================
 
-document.getElementById('year').textContent =
-  new Date().getFullYear();
+document.getElementById('year').textContent = new Date().getFullYear();
 
-// ==========================================
 // SUPABASE CONFIGURATION
-// ==========================================
 
 const PUBLIC_SUPABASE_URL = "https://isdwfyhjanipxpfqsswd.supabase.co";
 const PUBLIC_SUPABASE_KEY = "sb_publishable_4_MsyIxP95LUrsqvTpx8rQ_J0lOz1EH";
@@ -1205,9 +1022,7 @@ const publicSupabase = window.supabase.createClient(
 
 const modGrid = document.getElementById("modGrid");
 
-// ==========================================
 // CREATE MOD CARDS
-// ==========================================
 
 function createModCard(mod) {
   const card = document.createElement("article");
@@ -1303,9 +1118,7 @@ function createModCard(mod) {
   return card;
 }
 
-// ==========================================
-// LOAD PUBLISHED MODS
-// ==========================================
+// LOAD PUBLISHED MODS IN THE SAVED ADMIN ORDER
 
 async function loadPublicMods() {
   try {
@@ -1313,6 +1126,7 @@ async function loadPublicMods() {
       .from("mods")
       .select("*")
       .eq("published", true)
+      .order("sort_order", { ascending: true, nullsFirst: false })
       .order("created_at", { ascending: false });
 
     if (error) throw error;
@@ -1334,18 +1148,14 @@ async function loadPublicMods() {
 
   } catch (error) {
     console.error("Could not load mods:", error);
-    modGrid.textContent =
-      "Could not load mods. Please try again later.";
+    modGrid.textContent = "Could not load mods. Please try again later.";
   }
 }
 
-// ==========================================
 // GITHUB RELEASE DOWNLOAD COUNTS
-// ==========================================
 
 async function updateDownloadCounts() {
   const counters = document.querySelectorAll(".download-count");
-
   if (!counters.length) return;
 
   try {
@@ -1389,55 +1199,37 @@ async function updateDownloadCounts() {
   } catch (error) {
     counters.forEach(counter => {
       const countElement = counter.querySelector("span");
-
-      if (countElement) {
-        countElement.textContent = "Unavailable";
-      }
+      if (countElement) countElement.textContent = "Unavailable";
     });
 
     console.error("Could not load GitHub download counts:", error);
   }
 }
 
-// ==========================================
 // START LOADING THE CATALOGUE
-// ==========================================
 
 loadPublicMods();
 
-// ==========================================
 // SCROLL REVEAL ANIMATIONS
-// ==========================================
 
 const revealElements = document.querySelectorAll('.reveal');
 
 if ('IntersectionObserver' in window) {
-
   const observer = new IntersectionObserver(entries => {
-
     entries.forEach(entry => {
-
       if (entry.isIntersecting) {
         entry.target.classList.add('in');
         observer.unobserve(entry.target);
       }
-
     });
-
   }, {
     threshold: 0.12
   });
 
-  revealElements.forEach(element => {
-    observer.observe(element);
-  });
+  revealElements.forEach(element => observer.observe(element));
 
 } else {
-
-  revealElements.forEach(element => {
-    element.classList.add('in');
-  });
-
+  revealElements.forEach(element => element.classList.add('in'));
 }
 </script>
 
